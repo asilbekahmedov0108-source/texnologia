@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технологии Будущего</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Матричный эффект */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        /* Хедер с неоном */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #00ff00;
+        }
+
+        .glitch {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            color: #00ff00;
+            letter-spacing: 5px;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                    0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            14% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                    0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            15% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            49% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            50% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            99% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+        }
+
+        .tech-subtitle {
+            color: #00ffff;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Навигация */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #00ff00;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #00ff00;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #00ff00;
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .nav-menu a:hover {
+            color: #000;
+        }
+
+        .nav-menu a:hover::before {
+            left: 0;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Терминальный стиль */
+        .terminal {
+            background: #000;
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal::before {
+            content: '> ';
+            color: #00ff00;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .terminal-text {
+            color: #00ff00;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* Технологии сетка */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .tech-card {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff00, transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(300px); }
+        }
+
+        .tech-card:hover {
+            background: rgba(0, 255, 0, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .tech-title {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .tech-description {
+            color: #00ff00;
+            line-height: 1.6;
+        }
+
+        /* Код анимация */
+        .code-rain {
+            position: fixed;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        /* Прогресс бары */
+        .progress-section {
+            background: rgba(0, 255, 0, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid #00ff00;
+        }
+
+        .progress-item {
+            margin: 2rem 0;
+        }
+
+        .progress-label {
+            color: #00ffff;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            background: #1a1a1a;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #00ff00;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #00ffff);
+            border-radius: 15px;
+            animation: fillProgress 2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes fillProgress {
+            from { width: 0; }
+        }
+
+        /* Голограмма */
+        .hologram {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 3rem auto;
+            perspective: 1000px;
+        }
+
+        .hologram-content {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 10s linear infinite;
+        }
+
+        @keyframes rotate3d {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .hologram-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .hologram-face:nth-child(1) { transform: rotateY(0deg) translateZ(150px); }
+        .hologram-face:nth-child(2) { transform: rotateY(90deg) translateZ(150px); }
+        .hologram-face:nth-child(3) { transform: rotateY(180deg) translateZ(150px); }
+        .hologram-face:nth-child(4) { transform: rotateY(270deg) translateZ(150px); }
+
+        /* Кнопка */
+        .tech-button {
+            background: transparent;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin: 1rem;
+        }
+
+        .tech-button:hover {
+            color: #000;
+            background: #00ff00;
+            box-shadow: 0 0 20px #00ff00;
+        }
+
+        .tech-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 255, 0, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .tech-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <canvas class="matrix-bg" id="matrix"></canvas>
+
+    <header>
+        <h1 class="glitch">ТЕХНОЛОГИИ</h1>
+        <p class="tech-subtitle">Будущее уже здесь</p>
+    </header>
+
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="#ai">🤖 ИИ</a></li>
+            <li><a href="#quantum">⚛️ Квант</a></li>
+            <li><a href="#blockchain">🔗 Блокчейн</a></li>
+            <li><a href="#vr">🥽 VR/AR</a></li>
+            <li><a href="#nano">🔬 Нано</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="terminal">
+            <div class="terminal-text">system.init();
+boot_sequence.complete();
+loading.technologies();
+status: ONLINE
+quantum_computing: ACTIVE
+ai_neural_networks: ACTIVE
+blockchain_nodes: CONNECTED
+vr_interface: READY
+nano_tech: DEPLOYED
+> _</div>
+        </div>
+
+        <section id="ai" class="tech-grid">
+            <div class="tech-card">
+                <span class="tech-icon">🤖</span>
+                <h3 class="tech-title">Искусственный Интеллект</h3>
+                <p class="tech-description">Нейронные сети, машинное обучение, глубокое обучение. ИИ меняет мир вокруг нас.</p>
+                <button class="tech-button">Узнать больше</button>
+            </div>
+            <div class="tech-card">
+                <span class="tech-icon">⚛️</span>
+                <h3 class="tech-title">Квантовые Вычисления</h3>
+                <p class="tech-description">Суперпозиция, квантовые биты, экспоненциальное ускорение вычислений.</p>
+                <button class="tech-button">Узнать больше</button>
+            </div>
+            <div class="tech-card">
+                <span class="tech-icon">🔗</span>
+                <h3 class="tech-title">Блокчейн</h3>
+                <p class="tech-description">Децентрализация, смарт-контракты, криптовалюты. Новая экономика.</p>
+                <button class="tech-button">Узнать больше</button>
+            </div>
+            <div class="tech-card">
+                <span class="tech-icon">🥽</span>
+                <h3 class="tech-title">VR/AR Технологии</h3>
+                <p class="tech-description">Виртуальная и дополненная реальность. Метавселенные и цифровые миры.</p>
+                <button class="tech-button">Узнать больше</button>
+            </div>
+            <div class="tech-card">
+                <span class="tech-icon">🔬</span>
+                <h3 class="tech-title">Нанотехнологии</h3>
+                <p class="tech-description">Молекулярная инженерия, нанороботы, материалы будущего.</p>
+                <button class="tech-button">Узнать больше</button>
+            </div>
+            <div class="tech-card">
+                <span class="tech-icon">🧬</span>
+                <h3 class="tech-title">Биотехнологии</h3>
+                <p class="tech-description">Генная инженерия, CRISPR, синтетическая биология. Эволюция ускоряется.</p>
+                <button class="tech-button">Узнать больше</button>
+            </div>
+        </section>
+
+        <div class="hologram">
+            <div class="hologram-content">
+                <div class="hologram-face">💻</div>
+                <div class="hologram-face">🚀</div>
+                <div class="hologram-face">🌐</div>
+                <div class="hologram-face">⚡</div>
+            </div>
+        </div>
+
+        <section class="progress-section">
+            <h2 style="color: #00ffff; text-align: center; margin-bottom: 2rem;">ТЕХНОЛОГИЧЕСКИЙ ПРОГРЕСС</h2>
+            <div class="progress-item">
+                <div class="progress-label">AI Развитие</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">Квантовые компьютеры</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">VR/AR Adoption</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 45%;"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">Блокчейн интеграция</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 70%;"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Матричный эффект
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for(let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff00';
+            ctx.font = fontSize + 'px monospace';
+
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        // Создаем код дождь
+        function createCodeRain() {
+            const code = document.createElement('div');
+            code.className = 'code-rain';
+            code.style.left = Math.random() * window.innerWidth + 'px';
+            code.style.top = '-50px';
+            code.textContent = Math.random() > 0.5 ? '01101001' : 'HELLO WORLD';
+            code.style.animation = `fall ${5 + Math.random() * 5}s linear`;
+            document.body.appendChild(code);
+
+            setTimeout(() => {
+                code.remove();
+            }, 10000);
+        }
+
+        // Добавляем CSS анимацию для падения
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(${window.innerHeight + 100}px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        setInterval(createCodeRain, 1000);
+    </script>
+</body>
+</html>
